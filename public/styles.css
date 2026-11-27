@@ -1,0 +1,656 @@
+/*
+ * CloudRunner 9: Sky Reflex - booth styles.
+ * Palette: Cloud9 blue on obsidian, gold for crits, crimson for hazards.
+ * Every size inside the stage is in em, and 1em is 1/80 of the stage width,
+ * so the layout scales as one piece from a phone to a booth TV.
+ */
+:root {
+  --c9-blue: #00aeef;
+  --c9-blue-bright: #5fd4ff;
+  --obsidian: #05080f;
+  --obsidian-2: #0b1220;
+  --obsidian-3: #121c30;
+  --ink: #eaf6ff;
+  --muted: #8fa9bd;
+  --gold: #ffd166;
+  --crimson: #ff3b5c;
+  --line: rgba(0, 174, 239, 0.38);
+  --stage-w: min(100vw, calc(100vh * 16 / 9));
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --stage-w: min(100vw, calc(100dvh * 16 / 9));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--obsidian);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100vw;
+  max-height: 100vh;
+  background: var(--obsidian);
+}
+
+.stage-view {
+  position: relative;
+  width: var(--stage-w);
+  height: calc(var(--stage-w) * 9 / 16);
+  max-width: 100vw;
+  max-height: 100vh;
+  font-size: calc(var(--stage-w) / 80);
+  line-height: 1.25;
+  overflow: hidden;
+  background: var(--obsidian);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  touch-action: none;
+}
+
+.arena {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--obsidian);
+}
+
+.stage[data-mode="play"] .arena,
+.stage[data-mode="practice"] .arena {
+  cursor: crosshair;
+}
+
+/* ---------- shared pieces ---------- */
+.panel {
+  position: absolute;
+  background: rgba(5, 8, 15, 0.82);
+  border: 0.0625em solid var(--line);
+  border-radius: 0.9em;
+  box-shadow: 0 0 2.2em rgba(0, 174, 239, 0.16), inset 0 0 0 0.0625em rgba(255, 255, 255, 0.03);
+}
+
+.panel-title {
+  margin: 0 0 0.5em;
+  font-size: 1.05em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c9-blue-bright);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--obsidian-3);
+  border: 0.1em solid var(--line);
+  border-radius: 0.55em;
+  padding: 0.6em 1.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn:hover {
+  border-color: var(--c9-blue-bright);
+  background: #17263f;
+}
+
+.btn:active {
+  transform: translateY(0.08em) scale(0.98);
+}
+
+.btn:focus-visible,
+.tag-input:focus-visible,
+.dash-btn:focus-visible {
+  outline: 0.2em solid #ffffff;
+  outline-offset: 0.18em;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-play {
+  font-size: 1.7em;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--obsidian);
+  background: linear-gradient(180deg, var(--c9-blue-bright) 0%, var(--c9-blue) 100%);
+  border-color: #c9f1ff;
+  padding: 0.5em 1.15em;
+  box-shadow: 0 0 1.4em rgba(0, 174, 239, 0.75);
+  animation: play-pulse 1.6s ease-in-out infinite;
+}
+
+.btn-play:hover {
+  background: linear-gradient(180deg, #9be5ff 0%, #21bcf5 100%);
+  border-color: #ffffff;
+}
+
+.btn-play:disabled {
+  animation: none;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  font-size: 1.2em;
+  background: rgba(5, 8, 15, 0.7);
+  border-color: var(--c9-blue);
+  color: var(--c9-blue-bright);
+}
+
+.btn-small {
+  font-size: 0.82em;
+  padding: 0.5em 0.85em;
+}
+
+.btn-utility[aria-pressed="true"] {
+  border-color: var(--crimson);
+  color: #ffb3c0;
+}
+
+@keyframes play-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 1em rgba(0, 174, 239, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 2.2em rgba(95, 212, 255, 0.95);
+  }
+}
+
+/* ---------- start overlay (dock along the bottom of the stage) ---------- */
+.start-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "howto howto"
+    "brand actions";
+  align-items: end;
+  gap: 0.7em 2em;
+  padding: 1.55em 1.6em 1.15em;
+  background: linear-gradient(to top, rgba(5, 8, 15, 0.97) 0%, rgba(5, 8, 15, 0.9) 58%, rgba(5, 8, 15, 0) 100%);
+  pointer-events: none;
+}
+
+.start-overlay > * {
+  pointer-events: auto;
+}
+
+.event-line {
+  margin: 0 0 0.25em;
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dock-brand {
+  grid-area: brand;
+}
+
+.utility-row {
+  margin-top: 0.6em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.game-title {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 2.7em;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 0.5em rgba(0, 174, 239, 0.85), 0 0.06em 0 rgba(0, 0, 0, 0.6);
+}
+
+.game-subtitle {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.42em;
+  letter-spacing: 0.5em;
+  color: var(--c9-blue);
+  text-shadow: none;
+}
+
+/* Two lines in the space the single how-to line used to take: the goal, then the controls. */
+.how-to-block {
+  grid-area: howto;
+  text-align: center;
+  text-shadow: 0 0 0.5em rgba(5, 8, 15, 0.95), 0 0.08em 0.2em rgba(5, 8, 15, 0.95);
+}
+
+.how-to {
+  margin: 0;
+  font-size: 1.35em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.controls-line {
+  margin: 0.1em 0 0;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--c9-blue-bright);
+}
+
+.dock-actions {
+  grid-area: actions;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6em;
+}
+
+.demo-line {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 0.95em;
+  color: var(--muted);
+}
+
+.demo-badge {
+  display: inline-block;
+  padding: 0.22em 0.7em;
+  border-radius: 999em;
+  border: 0.1em solid var(--gold);
+  color: var(--gold);
+  background: rgba(255, 209, 102, 0.12);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  animation: badge-blink 1.4s steps(2, jump-none) infinite;
+}
+
+@keyframes badge-blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.primary-row,
+.practice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6em;
+}
+
+.practice-row .btn-small {
+  font-size: 0.76em;
+  letter-spacing: 0.03em;
+}
+
+.row-label {
+  font-size: 0.82em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* On-demand demo: a compact dock so the arena stays in view. */
+.stage[data-mode="demo"] .event-line,
+.stage[data-mode="demo"] .how-to-block,
+.stage[data-mode="demo"] .practice-row {
+  display: none;
+}
+
+.stage[data-mode="demo"] .game-title {
+  font-size: 1.9em;
+}
+
+.stage[data-mode="demo"] .start-overlay {
+  padding-top: 2em;
+}
+
+/* ---------- leaderboard ---------- */
+.leaderboard-panel {
+  top: 5.7em;
+  right: 1.2em;
+  width: 21.5em;
+  max-height: calc(100% - 19.2em);
+  padding: 0.8em 0.9em 0.6em;
+  overflow: hidden;
+  background: rgba(5, 8, 15, 0.74);
+}
+
+.stage[data-mode="results"] .leaderboard-panel {
+  max-height: calc(100% - 6.9em);
+}
+
+.leaderboard-panel .panel-title {
+  font-size: 0.95em;
+  letter-spacing: 0.1em;
+}
+
+.leaderboard-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 1.9em minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.14em 0.35em;
+  font-size: 0.8em;
+  line-height: 1.35;
+  border-radius: 0.3em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-row:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.lb-rank {
+  color: var(--muted);
+  font-weight: 800;
+  text-align: right;
+}
+
+.lb-tag {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-chip {
+  font-size: 0.62em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  border: 0.1em solid rgba(143, 169, 189, 0.5);
+  border-radius: 0.4em;
+  padding: 0.05em 0.4em;
+}
+
+.lb-score {
+  font-weight: 900;
+  color: var(--c9-blue-bright);
+  text-align: right;
+}
+
+.lb-row.is-top .lb-score {
+  color: var(--gold);
+}
+
+.lb-row.is-you {
+  background: rgba(0, 174, 239, 0.24);
+  box-shadow: inset 0 0 0 0.1em var(--c9-blue);
+}
+
+.leaderboard-status {
+  margin: 0.45em 0 0;
+  min-height: 1.2em;
+  font-size: 0.7em;
+  color: var(--muted);
+}
+
+/* ---------- telemetry card ---------- */
+.telemetry-card {
+  top: 5.7em;
+  left: 1.6em;
+  width: 53em;
+  max-height: calc(100% - 6.9em);
+  padding: 1.1em 1.4em 1.2em;
+  overflow: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.tier-line {
+  margin: 0 0 0.5em;
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+}
+
+.tier-value {
+  font-size: 3.3em;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  text-shadow: 0 0 0.45em rgba(255, 209, 102, 0.6);
+}
+
+.stat-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr));
+  gap: 0.7em;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.6em 0.8em;
+  border-radius: 0.6em;
+  background: rgba(0, 174, 239, 0.08);
+  border: 0.0625em solid rgba(0, 174, 239, 0.28);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  margin: 0.1em 0 0;
+  font-size: 2.5em;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-detail {
+  margin: 0.6em 0 0;
+  min-height: 1.2em;
+  font-size: 0.86em;
+  color: var(--muted);
+}
+
+.coach-box {
+  margin-top: 0.7em;
+  padding: 0.7em 0.9em;
+  border-left: 0.25em solid var(--c9-blue);
+  border-radius: 0.3em;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.coach-tip {
+  margin: 0.25em 0 0;
+  min-height: 2.6em;
+  font-size: 1.12em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.submit-row {
+  margin-top: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+.tag-label {
+  font-size: 0.82em;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tag-input {
+  font: inherit;
+  font-size: 1.4em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  width: 14em;
+  padding: 0.4em 0.6em;
+  color: #ffffff;
+  background: var(--obsidian-2);
+  border: 0.1em solid var(--line);
+  border-radius: 0.45em;
+}
+
+.submit-row .btn-play,
+.card-actions .btn-play {
+  font-size: 1.3em;
+}
+
+.submit-status {
+  margin: 0.5em 0 0;
+  min-height: 1.3em;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.card-actions {
+  margin-top: 0.7em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+
+/* ---------- in-run utility controls ----------
+ * Shown during a human run only. They sit in the gap of the canvas HUD between
+ * the stage bar and the run clock (arena x 1012 to 1132, y 22 to 77), above
+ * the highest point a target can reach (y 90).
+ */
+.run-controls {
+  position: absolute;
+  top: 1.4em;
+  left: 63.25em;
+  width: 7.5em;
+  height: 3.4em;
+  display: flex;
+  gap: 0.5em;
+}
+
+.run-controls .btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  font-size: 0.7em;
+  letter-spacing: 0.04em;
+  background: rgba(5, 8, 15, 0.72);
+}
+
+/* ---------- touch dash button ----------
+ * Shown on touch screens while the glider flies (stages 2 and 3). It sits in
+ * the top right corner under the run clock (arena x 1160 to 1256, y 110 to
+ * 206): finale targets stay below y 210 and the core never passes x 978, so
+ * nothing that has to be tapped can be under it.
+ */
+.dash-btn {
+  display: none;
+  position: absolute;
+  top: 5.5em;
+  right: 1.2em;
+  width: 4.8em;
+  height: 4.8em;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.25em;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--obsidian);
+  background: radial-gradient(circle at 50% 35%, #c9f1ff 0%, var(--c9-blue) 70%);
+  border: 0.14em solid #ffffff;
+  box-shadow: 0 0 1.4em rgba(0, 174, 239, 0.8);
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  .dash-btn {
+    display: block;
+  }
+}
+
+.noscript-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 1em;
+  text-align: center;
+  background: var(--obsidian-2);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

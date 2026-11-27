@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05080f">
+  <meta name="description" content="CloudRunner 9: Sky Reflex is a 60-second reflex arcade gauntlet for live event booths: aim, dodge, break the core and climb the booth leaderboard.">
+  <title>CloudRunner 9: Sky Reflex</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main id="stage" class="stage" data-mode="attract">
+    <div id="stage-view" class="stage-view">
+      <canvas id="arena" class="arena" width="1280" height="720" role="img" aria-label="CloudRunner 9 arena: cyan target orbs, gold crit bullseyes, red hazards, the Cloud-Glider and the boss core"></canvas>
+
+      <section id="leaderboard-panel" class="panel leaderboard-panel" aria-labelledby="leaderboard-title">
+        <h2 id="leaderboard-title" class="panel-title">Live Booth Leaderboard</h2>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+        <p id="leaderboard-status" class="leaderboard-status" role="status"></p>
+      </section>
+
+      <section id="start-overlay" class="start-overlay" aria-labelledby="game-title">
+        <div class="how-to-block">
+          <p id="how-to" class="how-to">Aim and click the cyan orbs. Dodge the red beams. Break the core.</p>
+          <p id="controls-line" class="controls-line">Mouse or touch aims, shoots and steers. W A S D or arrow keys also steer the glider. Space is the Dash Shield.</p>
+        </div>
+        <div class="dock-brand">
+          <p class="event-line">Cloud9 x JetBrains "Sky's The Limit" Hackathon 2026</p>
+          <h1 id="game-title" class="game-title">CloudRunner 9<span class="game-subtitle">Sky Reflex</span></h1>
+          <div class="utility-row">
+            <button id="mute-btn" class="btn btn-small btn-utility" type="button" aria-pressed="false">Sound: On</button>
+            <button id="fullscreen-btn" class="btn btn-small btn-utility" type="button">Fullscreen</button>
+          </div>
+        </div>
+        <div class="dock-actions">
+          <p class="demo-line">
+            <span id="demo-badge" class="demo-badge">AI DEMO PILOT</span>
+            <span id="demo-note" class="demo-note">is flying. Press play to take over at any second.</span>
+          </p>
+          <div class="primary-row">
+            <button id="play-btn" class="btn btn-play" type="button">PLAY 60s GAUNTLET</button>
+            <button id="demo-btn" class="btn btn-ghost" type="button">AI Demo Pilot</button>
+          </div>
+          <div id="practice-row" class="practice-row" role="group" aria-label="Practice one stage for 20 seconds">
+            <span class="row-label">Practice</span>
+            <button id="practice-flick" class="btn btn-small" type="button">SKY-AIM FLICK</button>
+            <button id="practice-dodge" class="btn btn-small" type="button">PULSE DODGE ARENA</button>
+            <button id="practice-finale" class="btn btn-small" type="button">TACTICAL OVERDRIVE FINALE</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="telemetry-card" class="panel telemetry-card" aria-labelledby="telemetry-title" hidden>
+        <h2 id="telemetry-title" class="panel-title">Run Telemetry</h2>
+        <p class="tier-line">
+          <span class="stat-label">Pro Rank Tier</span>
+          <strong id="stat-tier" class="tier-value">MIST</strong>
+        </p>
+        <dl class="stat-grid">
+          <div class="stat"><dt class="stat-label">Score</dt><dd id="stat-score" class="stat-value">0</dd></div>
+          <div class="stat"><dt class="stat-label">Accuracy %</dt><dd id="stat-accuracy" class="stat-value">0.0</dd></div>
+          <div class="stat"><dt class="stat-label">Avg Reaction (ms)</dt><dd id="stat-reaction" class="stat-value">0</dd></div>
+          <div class="stat"><dt class="stat-label">Peak Combo</dt><dd id="stat-combo" class="stat-value">0</dd></div>
+        </dl>
+        <p id="stat-detail" class="stat-detail"></p>
+        <div class="coach-box">
+          <span class="stat-label">Match Coach</span>
+          <p id="coach-tip" class="coach-tip" role="status"></p>
+        </div>
+        <div id="submit-row" class="submit-row">
+          <label class="tag-label" for="player-tag">Booth tag</label>
+          <input id="player-tag" class="tag-input" type="text" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="YOUR TAG">
+          <button id="submit-score-btn" class="btn btn-play" type="button">Submit Score</button>
+        </div>
+        <p id="submit-status" class="submit-status" role="status"></p>
+        <div class="card-actions">
+          <button id="play-again-btn" class="btn btn-play" type="button">Play Again</button>
+          <button id="menu-btn" class="btn btn-ghost" type="button">Back to Demo</button>
+        </div>
+      </section>
+
+      <div id="run-controls" class="run-controls" role="group" aria-label="Run controls" hidden>
+        <button id="run-mute-btn" class="btn btn-utility" type="button" aria-pressed="false">MUTE</button>
+        <button id="exit-btn" class="btn" type="button">EXIT</button>
+      </div>
+
+      <button id="dash-btn" class="dash-btn" type="button" aria-label="Dash Shield" hidden>DASH</button>
+    </div>
+  </main>
+  <noscript>
+    <p class="noscript-note">CloudRunner 9: Sky Reflex needs JavaScript to run.</p>
+  </noscript>
+</body>
+</html>
